@@ -52,7 +52,9 @@ public class SalesRepresentativeService {
         salesRepresentativeToUpdate.setFirstName(salesRepresentative.getFirstName());
         salesRepresentativeToUpdate.setLastName(salesRepresentative.getLastName());
         salesRepresentativeToUpdate.setPhone(salesRepresentative.getPhone());
-        salesRepresentativeToUpdate.setTerritory(salesRepresentative.getTerritory());
+        if (salesRepresentative.getTerritory() != null) {
+            salesRepresentativeToUpdate.setTerritory(salesRepresentative.getTerritory());
+        }
 
         salesRepresentativeRepo.save(salesRepresentativeToUpdate);
         return "Sales representative updated successfully";
